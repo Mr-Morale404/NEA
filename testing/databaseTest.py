@@ -2,61 +2,61 @@ from bff.models import Account, Match, Player
 from bff.database import AccountDB, MatchDB, PlayerDB
 
 # #CREATE DATABASE INSTANCE
-# account_db = AccountDB()
-# #TEST DATA
-# username = "test_user01"
-# password = "password123"
-#
+account_db = AccountDB()
+#TEST DATA
+username = "test_user01"
+password = "password123"
+
 # #HASH PASSWORD
-# hashed_password = Account.hash_password(password)
-#
+hashed_password = Account.hash_password(password)
+
 # #TEST 1
-# created = account_db.create_account(username, hashed_password)
-# print("ACCOUNT CREATED:", created)
-#
+created = account_db.create_account(username, hashed_password)
+print("ACCOUNT CREATED:", created)
+
 # #TEST 2
-# account_doc = account_db.find_account(username)
-# print("ACCOUNT FOUND:", account_doc is not None)
-#
+account_doc = account_db.find_account(username)
+print("ACCOUNT FOUND:", account_doc is not None)
+
 # #TEST 3
-# if account_doc:
-#     print("STORED USERNAME:", account_doc["username"])
-#
-# #TEST 4
-# duplicate_account = account_db.create_account(username, hashed_password)
-# print("ACCOUNT CREATED", duplicate_account)
-#
-
+if account_doc:
+    print("STORED USERNAME:", account_doc["username"])
 
 # #TEST 4
-# if account_doc:
-#     account_obj = Account.from_dict(account_doc)
-#     is_correct = Account.verify_password(password, account_obj.hashed_password)
-#     print("Password Verified:", is_correct)
+duplicate_account = account_db.create_account(username, hashed_password)
+print("ACCOUNT CREATED", duplicate_account)
+
+
+
+# #TEST 4
+if account_doc:
+    account_obj = Account.from_dict(account_doc)
+    is_correct = Account.verify_password(password, account_obj.hashed_password)
+    print("Password Verified:", is_correct)
 
 
 #CREATED DUMMY PLAYER OBJECT
-# dummy_player = Player(
-#     player_id="pId01",
-#     username="username01",
-#     first_name="Virat",
-#     last_name="Kohli",
-#     date_of_birth="1988-11-05",
-#     player_role="BATTER",
-#     batting_style="RH",
-#     bowling_style="RAP"
-# )
-#
-# #TEST 1
-# player_dict = dummy_player.to_dict()
-# # CREATE PLAYER DB INSTANCE
-# player_db = PlayerDB()
-#
-# # TEST PLAYER CREATION IN DATABASE
-# result = player_db.create_player(username="username_01", player_data=player_dict)
-#
-# print("CREATE PLAYER RESULT:", result)
-#
+dummy_player = Player(
+    player_id="pId01",
+    username="username01",
+    first_name="Virat",
+    last_name="Kohli",
+    date_of_birth="1988-11-05",
+    player_role="BATTER",
+    batting_style="RH",
+    bowling_style="RAP"
+)
+
+#TEST 1
+player_dict = dummy_player.to_dict()
+# CREATE PLAYER DB INSTANCE
+player_db = PlayerDB()
+
+#TEST PLAYER CREATION IN DATABASE
+result = player_db.create_player(username="username_01", player_data=player_dict)
+
+print("CREATE PLAYER RESULT:", result)
+
 
 
 
